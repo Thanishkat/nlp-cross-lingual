@@ -14,7 +14,7 @@ The current A/B/C pilot asks:
 - **C−B:** Does the same Hindi content in Devanagari vs Roman script change accuracy?
 - **Fragmentation:** Are Hindi-span token fertility, single-token retention, characters per token, or prompt token inflation associated with item accuracy?
 
-These are paired contrasts on the same source items, not a broad script main effect. The proposed 45-item / 135-prompt feasibility set follows the attached 10-item / 30-prompt construction pilot. Broader naturalistic Hinglish, Telugu-English, or high-volume data are future phases after review and licensing.
+These are paired contrasts on the same source items, not a broad script main effect. The current evaluation uses the selected 45-item / 135-prompt set, developed from the earlier 10-item / 30-prompt construction pilot. Tokenization measurements for the four selected models are complete. Accuracy and generator-review results still need to be entered and analyzed from the spreadsheets; no performance outcome is claimed here. Broader naturalistic Hinglish, Telugu-English, or high-volume data are later phases after the controlled Hindi-English analysis and licensing review.
 
 Stimulus construction has a per-item code-mixing index (CMI) gate: target 0.30 ± 0.02 (inclusive range 0.28–0.32), calculated as `1 − max(English words, Hindi words) / (English words + Hindi words)` on manipulated stimulus fields only. Count whitespace-delimited lexical tokens after stripping edge punctuation; exclude tokens containing numerals and fixed instructions, labels, answer options, and punctuation. Count established Hindi borrowings in designated Hindi spans as Hindi. Every item must pass individually; the batch mean does not replace this gate. B and C use the same aligned Hindi spans and switch locations. This is the project's construction rule, separate from the tokenizer fragmentation measures.
 
@@ -43,15 +43,16 @@ Stimulus construction has a per-item code-mixing index (CMI) gate: target 0.30 �
 
 ## Immediate Next Steps
 
-1. Complete the two independent reviewer forms and adjudicate all current items; the supplied workbook currently marks them Hold/Pending.
-2. Select and pin the exact model and tokenizer revisions on the local `Model Registry` sheet.
-3. Add the 35 additional feasibility items with source ID, split, source URL, license, answer key, Hindi span alignment, switch rationale, review evidence, and per-item CMI counts/status.
-4. Export approved prompts, measure tokenizer fragmentation, and only then run the frozen model comparison.
-5. Expand to Marathi or other languages after this Hindi-English workflow is reviewed and stable.
+1. Enter the completed two-reviewer Claude-versus-GPT stimulus ratings and adjudications in the tracker. Summarize naturalness and meaning preservation, reviewer agreement, and the rationale for the chosen wording.
+2. Summarize the recorded 135-prompt model outputs: accuracy by benchmark, A/B/C condition, and model; paired A–B and B–C differences; and unparseable or invalid responses. Add uncertainty estimates and avoid presenting token counts alone as performance evidence.
+3. Analyze whether item-level tokenizer fragmentation measures are associated with accuracy, accounting for matched items and model differences. Treat this as an association unless the design supports a causal interpretation.
+4. Extend the model panel with DeepSeek and Sarvam candidates where tokenizer/model access permits. Record exact model and tokenizer identifiers, immutable revisions when available, access route, and evaluation date before comparing them on the same fixed items.
+5. After the Hindi-English contrasts are analyzed, decide whether to pilot Marathi next. Add Tamil, Telugu, or Kannada only after defining language-specific switch constraints and obtaining appropriate reviewer input.
+6. Prepare the report or paper from the finalized protocol, data provenance, scoring procedure, analyses, limitations, and reproducibility record. Keep benchmark text, private worksheets, and outputs with unclear redistribution rights out of the public repository.
 
-## Local workflow
+## Reproducibility workflow
 
-Install the project environment, then export only approved prompts:
+These commands reproduce the pipeline for reruns and future model additions; they are not all remaining setup tasks. Install the project environment, then export only approved prompts:
 
 ```powershell
 python -m pip install -e .
