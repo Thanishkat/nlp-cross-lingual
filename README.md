@@ -41,14 +41,23 @@ Stimulus construction has a per-item code-mixing index (CMI) gate: target 0.30 �
 - `data/private/Hinglish_Tokenizer_Evaluation.xlsx`: local working tracker with the attached 10-item batch and 35 clearly blank expansion slots (not committed).
 - `data/private/`: local workbook and source text; excluded from Git because benchmark licenses vary.
 
-## Immediate Next Steps
+## Project Status and Planned Work
 
-1. Enter the completed two-reviewer Claude-versus-GPT stimulus ratings and adjudications in the tracker. Summarize naturalness and meaning preservation, reviewer agreement, and the rationale for the chosen wording.
-2. Summarize the recorded 135-prompt model outputs: accuracy by benchmark, A/B/C condition, and model; paired A–B and B–C differences; and unparseable or invalid responses. Add uncertainty estimates and avoid presenting token counts alone as performance evidence.
-3. Analyze whether item-level tokenizer fragmentation measures are associated with accuracy, accounting for matched items and model differences. Treat this as an association unless the design supports a causal interpretation.
-4. Extend the model panel with DeepSeek and Sarvam candidates where tokenizer/model access permits. Record exact model and tokenizer identifiers, immutable revisions when available, access route, and evaluation date before comparing them on the same fixed items.
-5. After the Hindi-English contrasts are analyzed, decide whether to pilot Marathi next. Add Tamil, Telugu, or Kannada only after defining language-specific switch constraints and obtaining appropriate reviewer input.
-6. Prepare the report or paper from the finalized protocol, data provenance, scoring procedure, analyses, limitations, and reproducibility record. Keep benchmark text, private worksheets, and outputs with unclear redistribution rights out of the public repository.
+### Completed in the current phase
+
+- Selected a 45-item / 135-prompt English-Hindi A/B/C evaluation set based on the earlier 10-item / 30-prompt construction pilot.
+- Completed tokenizer measurements for four selected models.
+- Completed the two-reviewer Claude-versus-GPT stimulus review; ratings and adjudications will be summarized in the project tracker.
+
+These statements describe work completed; they do not imply a performance finding. Results should be reported after the analysis is entered and checked.
+
+### Planned analysis and extensions
+
+1. Summarize model accuracy by benchmark, A/B/C condition, and model; compare the paired A–B and B–C conditions; and report invalid or unparseable responses with uncertainty estimates.
+2. Analyze whether item-level tokenizer fragmentation measures are associated with accuracy while accounting for matched items and model differences. Treat these as associations unless the design supports causal claims.
+3. Extend the model panel with DeepSeek and Sarvam where tokenizer and model access permit. Record exact identifiers, immutable revisions when available, access route, and evaluation date, and use the same fixed items and protocol.
+4. Consider Marathi after analyzing the Hindi-English comparisons. Add Tamil, Telugu, or Kannada only after defining language-specific switch constraints and obtaining appropriate reviewer input.
+5. Prepare the report or paper with the finalized protocol, data provenance, scoring procedure, analyses, limitations, and reproducibility record. Keep benchmark text, private worksheets, and outputs with unclear redistribution rights out of the public repository.
 
 ## Reproducibility workflow
 
