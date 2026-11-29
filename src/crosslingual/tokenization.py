@@ -8,6 +8,33 @@ from collections.abc import Iterable
 from typing import Any
 
 
+def _combining_class() -> str:
+    """Characters that belong inside a word but are not matched by Python's ``\\w``.
+
+    Python's ``\\w`` excludes Unicode combining marks (categories Mn/Mc/Me), so the
+    Devanagari vowel signs (matras), anusvara, and virama would otherwise split one
+    Hindi word into several "words" (e.g. हिंदी -> ['ह', 'द']). ZWJ/ZWNJ are also
+    kept inside words because they occur within Indic conjuncts.
+    """
+    chars = ["‌", "‍"]
+    for codepoint in range(0x0300, 0x0DFF + 1):
+        char = chr(codepoint)
+        if unicodedata.category(char).startswith("M"):
+            chars.append(char)
+    return "".join(re.escape(c) for c in chars)
+
+
+_WORD_CHAR = rf"(?:[^\W_]|[{_combining_class()}])"
+# A word is a run of letters/digits plus combining marks, optionally joined by an
+# apostrophe (straight or curly), e.g. "don't", "kitaab", "हिंदी", "प्रश्न".
+WORD_RE = re.compile(rf"{_WORD_CHAR}+(?:['’]{_WORD_CHAR}+)*", flags=re.UNICODE)
+
+
+def find_words(text: str) -> list[re.Match[str]]:
+    """Return word matches with offsets; Devanagari words stay whole."""
+    return list(WORD_RE.finditer(text))
+
+
 def normalize_text(text: str, form: str = "NFC") -> str:
     """Apply the recorded Unicode normalization without changing transliteration."""
     if form not in {"NFC", "NFD", "NFKC", "NFKD"}:
@@ -78,12 +105,9 @@ def measure_prompt(
         for start, end, token_id in lexical
         if any(start < span_end and end > span_start for span_start, span_end in span_ranges)
     ]
-    span_word_count = sum(
-        len(re.findall(r"[^\W_]+(?:['’][^\W_]+)*", text[start:end], flags=re.UNICODE))
-        for start, end in span_ranges
-    )
+    span_word_count = sum(len(find_words(text[start:end])) for start, end in span_ranges)
     token_counts_by_word: dict[tuple[int, int], int] = {}
-    words = list(re.finditer(r"[^\W_]+(?:['’][^\W_]+)*", text, flags=re.UNICODE))
+    words = find_words(text)
     for word in words:
         token_counts_by_word[(word.start(), word.end())] = sum(
             1 for start, end, _ in lexical if start < word.end() and end > word.start()

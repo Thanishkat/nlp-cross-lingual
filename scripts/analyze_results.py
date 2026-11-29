@@ -32,11 +32,22 @@ def summarize(
     if missing:
         raise ValueError(f"Run file is missing required columns: {sorted(missing)}")
     frame["correct"] = frame["correct"].map(_numeric_correct)
+    # Unparseable answers are stored as missing. "accuracy" ignores them (accuracy among
+    # parseable answers); "accuracy_strict" counts them as wrong. Report both: if one
+    # condition produces more format failures, the two measures will diverge.
+    frame["correct_strict"] = frame["correct"].fillna(0.0)
     summary = (
         frame.groupby(["model_id", "condition"], dropna=False)
-        .agg(n_items=("item_id", "nunique"), n_scored=("correct", "count"), accuracy=("correct", "mean"))
+        .agg(
+            n_items=("item_id", "nunique"),
+            n_prompts=("correct_strict", "size"),
+            n_scored=("correct", "count"),
+            accuracy=("correct", "mean"),
+            accuracy_strict=("correct_strict", "mean"),
+        )
         .reset_index()
     )
+    summary["unparseable_rate"] = 1.0 - summary["n_scored"] / summary["n_prompts"]
     item_wide = frame.pivot_table(
         index=["model_id", "item_id"], columns="condition", values="correct", aggfunc="mean"
     )
