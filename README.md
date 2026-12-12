@@ -1,5 +1,7 @@
 # English–Hindi Code-Switching and Tokenizer Fragmentation in Large Language Models
 
+Code, raw model outputs and analysis for a study of where large language models lose accuracy in Indian languages: in the language itself, or in the script it is written in.
+
 **Thanishka Thatikonda and Ayush Agarwal** · BITS Pilani, Pilani Campus · December 2026
 
 ## Overview
@@ -116,7 +118,21 @@ These are discussed in more detail in the project report.
 - The alignment results use each model's best layer, chosen after seeing the results.
 - Exp 3 rests on 45 items drafted by an LLM under fixed rules, and 35 of them still await review by two raters.
 
-## Acknowledgments
+## Citation
+
+If you use this code or the results, please cite:
+
+```bibtex
+@misc{thatikonda2026codeswitching,
+  title        = {English--Hindi Code-Switching and Tokenizer Fragmentation in Large Language Models},
+  author       = {Thatikonda, Thanishka and Agarwal, Ayush},
+  year         = {2026},
+  howpublished = {\url{https://github.com/Thanishkat/nlp-cross-lingual}},
+  note         = {Project report, BITS Pilani, Pilani Campus}
+}
+```
+
+## Acknowledgements
 
 The project was supervised by Prof. Yashvardhan Sharma. Two bilingual volunteers reviewed the pilot items. Claude (Anthropic) drafted the code-mixed items under fixed rules, after a blind comparison with GPT (OpenAI), and was used as a coding and writing assistant. Every reported number is produced by the scripts in this repository.
 
