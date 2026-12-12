@@ -1,11 +1,15 @@
 # English–Hindi Code-Switching and Tokenizer Fragmentation in Large Language Models
 
-Final project, BITS Pilani, Pilani Campus, December 2026.
-Thanishka Thatikonda (2024ADPS0041P), under the supervision of Prof. Yashvardhan Sharma. The project extends a pilot proposal by Ayush Agarwal.
+**Thanishka Thatikonda** · BITS Pilani, Pilani Campus · December 2026<br>
+Supervisor: Prof. Yashvardhan Sharma
+
+## Overview
 
 Large language models (LLMs) are less accurate in Indian languages than in English, and their tokenizers split Indian scripts into many more pieces than English text. This project asks where the loss comes from, and separates the language from the script it is written in. Most of the evidence comes from Belebele, a reading comprehension benchmark whose questions exist in English and in Indian languages written both in Roman letters and in their native scripts. A small set of English and Hindi code-mixed items, built for this project, tests the same question inside single sentences.
 
-Experiments 1, 2 and 4 are complete. Experiment 3 is preliminary, because 35 of its 45 items have not yet been reviewed by two bilingual raters. All relations reported here are associations across five models that differ in more than their tokenizers.
+Experiments 1, 2 and 4 are complete. Experiment 3 is preliminary, since 35 of its 45 items still await review by two bilingual raters. Because the five models differ in more than their tokenizers, the relations reported here are associations rather than causal effects.
+
+This work builds on a pilot proposal by Ayush Agarwal.
 
 ## Research questions
 
@@ -16,12 +20,12 @@ Experiments 1, 2 and 4 are complete. Experiment 3 is preliminary, because 35 of 
 | RQ3 | Do the token tax and the internal alignment with English track that loss? | Exp 2 with Exp 4: how often a passage's hidden state is closest to its own English translation, at every layer (200 passages, 7 versions) |
 | RQ4 | Does the same pattern hold inside code-mixed English and Hindi sentences? | Exp 3: 45 items, each in English (A), with about 30% Hindi in Roman letters (B), and with the same Hindi in Devanagari (C) |
 
-The five models are Qwen3-8B, Llama-3.1-8B-Instruct, Gemma-3-4B-it and Mistral-7B-Instruct-v0.3, which are instruction tuned, and Sarvam-1, a base model trained for Indian languages.
+Five open models are compared. Four are instruction tuned (Qwen3-8B, Llama-3.1-8B-Instruct, Gemma-3-4B-it and Mistral-7B-Instruct-v0.3), and the fifth, Sarvam-1, is a base model trained for Indian languages.
 
 ## Main results
 
 1. Tokenizers tax Indian scripts very unevenly. Devanagari Hindi needs between 1.13 (Sarvam-1) and 4.51 (Mistral-7B) times the tokens of English, and the spread follows the number of vocabulary entries each tokenizer has for the script. Romanized Hindi costs 1.62 to 2.07 times English with every tokenizer.
-2. Romanized text is answered worst. Moving from English to Romanized Hindi, Bengali, Urdu or Nepali loses 0.12 to 0.54 accuracy, significant in all 20 model and language pairs after Holm correction. Writing the same text in its native script wins back 0.10 to 0.35, significant in 14 of 20. Romanized text scores below the native script in 19 of 20 pairs, even though it often needs fewer tokens.
+2. Models do worst on Romanized text. Moving from English to Romanized Hindi, Bengali, Urdu or Nepali loses 0.12 to 0.54 accuracy, significant in all 20 model and language pairs after Holm correction. Writing the same text in its native script wins back 0.10 to 0.35, significant in 14 of 20. Romanized text scores below the native script in 19 of 20 pairs, even though it often needs fewer tokens.
 3. Token count alone does not account for the loss. Across 50 model and version pairs the token tax does not track the change in accuracy (Spearman ρ = −0.12, p = 0.40). Versions that align worse with English inside the model tend to lose more accuracy, but the association is weak (ρ = 0.35, p = 0.055, 30 pairs).
 4. The code-mixed items point the same way, but the evidence is weak so far. On all 45 items, Romanized Hindi lowers accuracy for four of five models and Devanagari wins it back for four, but no step is significant after Holm correction.
 
@@ -29,7 +33,7 @@ The five models are Qwen3-8B, Llama-3.1-8B-Instruct, Gemma-3-4B-it and Mistral-7
 
 *Accuracy change for the language step (English to Romanized, blue) and the script step (Romanized to native script, orange), with 95% bootstrap intervals, on the same 300 questions.*
 
-The final report and slides were submitted separately. The tables behind every number in them are in [`results/`](results/README.md).
+The tables behind every number are in [`results/`](results/README.md).
 
 ## Repository structure
 
@@ -58,7 +62,7 @@ Scripts used for the reported results:
 | `new_items.py`, `replace_broken_items.py`, `export_workbook_prompts.py` | Construction of the code-mixed items: seeded draw, automatic checks, reviewer files and the inclusion rule |
 | `generator_pilot_summary.py`, `agreement.py` | Generator pilot: reviewer scores, agreement and the choice of generator |
 
-`exp3_results.py` is the planned analysis of the reviewed 45-item set, including a regression on token inflation; it has not yet been run on final data. `run_local_models.py`, `analyze_results.py` and `analyze_tokenizer_accuracy.py` form an earlier local pipeline that can replace the Kaggle notebook.
+`exp3_results.py` is the planned analysis of the 45 items once they are reviewed, including a regression on token inflation; it has not yet been run on final data. `run_local_models.py`, `analyze_results.py` and `analyze_tokenizer_accuracy.py` form an earlier local pipeline that can replace the Kaggle notebook.
 
 ## Setup
 
@@ -106,7 +110,7 @@ The benchmarks are public and are loaded from Hugging Face: Belebele, XNLI, MMLU
 
 ## Limitations
 
-The report discusses these in detail.
+These are discussed in more detail in the project report.
 
 - Accuracy is read from the probabilities of the answer letters, and some models strongly prefer one letter: Mistral-7B answers "A" for 92% of Romanized Hindi questions. Reruns with shuffled options are planned.
 - Belebele's Romanized versions use one standard spelling per word, unlike Romanized Hindi typed by real users.
@@ -119,4 +123,6 @@ The report discusses these in detail.
 
 Ayush Agarwal wrote the pilot proposal that this project builds on, and two bilingual volunteers reviewed the pilot items. Claude (Anthropic) drafted the code-mixed items under fixed rules, after a blind comparison with GPT (OpenAI), and was used as a coding and writing assistant. Every reported number is produced by the scripts in this repository.
 
-No licence has been chosen yet; please ask before reusing the code.
+## Licence
+
+No licence has been chosen yet. Please ask before reusing the code.
