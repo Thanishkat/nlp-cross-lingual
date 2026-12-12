@@ -127,6 +127,8 @@ def measure_prompt(
         chat_ids = tokenizer.apply_chat_template(
             messages, tokenize=True, add_generation_prompt=True
         )
+        if hasattr(chat_ids, "keys"):  # transformers 5 returns a dict-like BatchEncoding, not a token list
+            chat_ids = chat_ids["input_ids"]
         chat_input_token_count = len(chat_ids)
         chat_template_status = "applied"
     except (AttributeError, ValueError, TypeError):

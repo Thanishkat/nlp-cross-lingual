@@ -59,6 +59,17 @@ class MeasurePromptTests(unittest.TestCase):
         self.assertAlmostEqual(result["hindi_token_fertility"], 5.0)
         self.assertEqual(result["hindi_single_token_retention"], 0.0)
 
+    def test_chat_count_when_template_returns_a_dict(self):
+        class DictChatTokenizer(CharTokenizer):   # transformers 5: apply_chat_template returns a BatchEncoding
+            def apply_chat_template(self, messages, **kwargs):
+                ids = list(range(7))
+                return {"input_ids": ids, "attention_mask": [1] * len(ids)}
+
+        row = {"prompt_id": "p1", "item_id": "i1", "condition": "A", "prompt_text": "Read this"}
+        result = measure_prompt(DictChatTokenizer(), row, tokenizer_revision="test")
+        self.assertEqual(result["chat_input_token_count"], 7)    # not 2, the number of dict keys
+        self.assertEqual(result["chat_template_status"], "applied")
+
 
 class ScoringTests(unittest.TestCase):
     def test_multiple_choice(self):
