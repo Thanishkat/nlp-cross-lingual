@@ -1,5 +1,7 @@
 # Credentials and local environments
 .env
+.env.*
+!.env.example
 .venv/
 venv/
 __pycache__/
@@ -7,6 +9,12 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+.ipynb_checkpoints/
+
+# Build artefacts (created by pip install -e .)
+*.egg-info/
+build/
+dist/
 
 # Local source text and derived pilot workbooks: keep benchmark text private
 data/private/
