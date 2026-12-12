@@ -219,6 +219,7 @@ python scripts/agreement.py
   - Exp 4: `table6_alignment.csv` (highest top-1 retrieval over all layers, per model and language), `fig5_alignment_by_layer.png`.
 - `posthoc_language_vs_romanizing.py` needs `table2_accuracy.csv`. It splits the same accuracies the other way (English to native script, then native script to Roman). It was chosen after seeing the Experiment 2 results, so report it as post-hoc.
 - `exp4_vs_exp2.py` needs `table2_accuracy.csv`, `table6_alignment.csv` and `exp4_raw_*.csv`. It correlates alignment with the accuracy drop (Spearman, pooled over models) and summarises alignment by relative layer depth.
+- `exp3_45pre_accuracy.py <folder>` reads `exp3_raw_*.csv` from a separate download folder (for example `results/kaggle_exp3_45pre_2026-12-12`, the 45-item run before human review) and writes `table5_45pre_ABC.csv` and `table7_45pre_codemixed_paired.csv` (paired steps per model, bootstrap CI, McNemar, Holm), leaving the pilot tables untouched.
 - `exp3_results.py` reads `data/private/stimuli_45/stimuli.csv`, `exp3_raw_*.csv` and `exp3_45_tok_*.csv`. It writes `Exp3_Results.xlsx` (sheets Runs, Summary, Paired Deltas, Item CMI QC, Paired Stats, Regression, Case Studies), `table8_summary.csv`, `table9_regression.csv` (logistic GEE clustered by item: correct ~ condition + token inflation + model), `table10_cases.csv` and `table7_codemixed_paired.csv`. It downloads tokenizers only to show token pieces in the case studies, and skips that part if the download fails. Other inputs:
 
   ```
