@@ -1,15 +1,12 @@
 # English–Hindi Code-Switching and Tokenizer Fragmentation in Large Language Models
 
-**Thanishka Thatikonda** · BITS Pilani, Pilani Campus · December 2026<br>
-Supervisor: Prof. Yashvardhan Sharma
+**Thanishka Thatikonda and Ayush Agarwal** · BITS Pilani, Pilani Campus · December 2026
 
 ## Overview
 
 Large language models (LLMs) are less accurate in Indian languages than in English, and their tokenizers split Indian scripts into many more pieces than English text. This project asks where the loss comes from, and separates the language from the script it is written in. Most of the evidence comes from Belebele, a reading comprehension benchmark whose questions exist in English and in Indian languages written both in Roman letters and in their native scripts. A small set of English and Hindi code-mixed items, built for this project, tests the same question inside single sentences.
 
 Experiments 1, 2 and 4 are complete. Experiment 3 is preliminary, since 35 of its 45 items still await review by two bilingual raters. Because the five models differ in more than their tokenizers, the relations reported here are associations rather than causal effects.
-
-This work builds on a pilot proposal by Ayush Agarwal.
 
 ## Research questions
 
@@ -121,7 +118,7 @@ These are discussed in more detail in the project report.
 
 ## Acknowledgments
 
-Ayush Agarwal wrote the pilot proposal that this project builds on, and two bilingual volunteers reviewed the pilot items. Claude (Anthropic) drafted the code-mixed items under fixed rules, after a blind comparison with GPT (OpenAI), and was used as a coding and writing assistant. Every reported number is produced by the scripts in this repository.
+The project was supervised by Prof. Yashvardhan Sharma. Two bilingual volunteers reviewed the pilot items. Claude (Anthropic) drafted the code-mixed items under fixed rules, after a blind comparison with GPT (OpenAI), and was used as a coding and writing assistant. Every reported number is produced by the scripts in this repository.
 
 ## Licence
 
