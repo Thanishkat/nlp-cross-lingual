@@ -22,7 +22,8 @@ data/raw/
 data/processed/
 data/workbooks/*.xlsx
 outputs/
-results/
+results/**/*_tok_*.csv
+results/**/__huggingface_repos__.json
 *.log
 *.jsonl
 

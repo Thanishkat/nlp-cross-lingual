@@ -1,0 +1,7 @@
+scope,n,rho,p
+all models (test),30,0.3536,0.0552
+Gemma-3-4B (exploratory),6,1.0,0.0
+Llama-3.1-8B (exploratory),6,0.6547,0.1583
+Mistral-7B-v0.3 (exploratory),6,0.8933,0.0165
+Qwen3-8B (exploratory),6,1.0,0.0
+Sarvam-1 (exploratory),6,0.9856,0.0003

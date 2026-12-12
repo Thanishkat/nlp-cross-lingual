@@ -1,0 +1,6 @@
+criterion,gpt,claude,weighted_kappa,within_one_point,decision
+meaning,4.35,4.55,0.3846153846153846,1.0,Claude
+answer,4.825,4.85,-0.15384615384615352,0.975,rule step 1: higher on meaning and answer
+naturalness,3.4,3.35,0.375,0.85,
+script,4.65,4.65,0.0,0.9,
+passes_review_gate,16.0,18.0,,,
