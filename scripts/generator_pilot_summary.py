@@ -1,4 +1,4 @@
-"""Generator pilot: mean reviewer scores per generator, reviewer agreement, review-gate passes and the decision.
+"""Generator pilot: mean reviewer scores per generator, reviewer agreement, review gate passes and the decision.
 
 Reads the merged WORKING pilot workbook (both reviewers' ratings + the private Lead Key) and writes
 results/table5_generator_pilot.csv. The decision follows the rule fixed before any score was seen (Lead Key V3):

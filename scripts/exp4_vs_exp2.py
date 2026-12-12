@@ -2,7 +2,7 @@
 
 Association only, not cause. The pooled Spearman over all model-language pairs is the test; the per-model
 values have 6 points each and are exploratory. Also summarises where alignment peaks across the layers.
-Run after analyze_tonight.py:  .venv\\Scripts\\python scripts\\exp4_vs_exp2.py
+Run after analyze_experiments.py:  .venv\\Scripts\\python scripts\\exp4_vs_exp2.py
 """
 import glob
 

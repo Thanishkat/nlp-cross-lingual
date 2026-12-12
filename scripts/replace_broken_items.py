@@ -1,4 +1,4 @@
-"""Replace drawn items that are unusable, by continuing the same seed-42 random draw.
+"""Replace drawn items that are unusable, by continuing the same random draw (seed 42).
 
 Rule (fixed on 12 Dec 2026, before any B/C was generated for the 35 new items):
 an item is replaced only if

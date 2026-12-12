@@ -1,4 +1,4 @@
-"""Tables + figures for Experiments 1-4. Run after copying the Kaggle CSVs into results/."""
+"""Tables and figures for Experiments 1, 2 and 4 and the Exp 3 pilot. Run after copying the Kaggle CSVs into results/."""
 import glob
 import matplotlib.pyplot as plt
 import numpy as np

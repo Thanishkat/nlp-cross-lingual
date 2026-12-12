@@ -2,7 +2,7 @@
 
 Reads exp3_raw_*.csv from a Kaggle download folder and writes results/table5_45pre_ABC.csv (correct answers per
 version) and results/table7_45pre_codemixed_paired.csv (paired steps B-A, C-B, C-A per model: bootstrap 95% CI,
-5,000 resamples, seed 42; exact McNemar; Holm over the 15 steps). Same method as analyze_tonight.py.
+5,000 resamples, seed 42; exact McNemar; Holm over the 15 steps). Same method as analyze_experiments.py.
 
 Run from the repository root:
     python scripts/exp3_45pre_accuracy.py results/kaggle_exp3_45pre_2026-12-12

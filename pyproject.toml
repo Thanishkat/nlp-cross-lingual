@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "crosslingual-code-mixing-study"
 version = "0.1.0"
-description = "Reproducible evaluation of Hindi-English code-mixed prompts and tokenizer fragmentation."
+description = "Token cost, accuracy and internal alignment of LLMs on Indian languages in Roman and native scripts, including English and Hindi code-mixed items."
 requires-python = ">=3.10"
 dependencies = [
   "transformers>=4.45,<6",
@@ -15,9 +15,7 @@ dependencies = [
   "pandas>=2.2,<4",
   "numpy>=1.26,<3",
   "openpyxl>=3.1,<4",
-  "PyYAML>=6,<7",
   "scipy>=1.12,<2",
-  "python-dotenv>=1,<2",
   "datasets>=2.20",
   "tiktoken>=0.7",
   "statsmodels>=0.14",
@@ -25,7 +23,6 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-hosted = ["openai>=1.50,<3", "anthropic>=0.34,<1"]
 dev = ["ruff>=0.6,<1", "pytest>=8"]
 
 [tool.setuptools.packages.find]

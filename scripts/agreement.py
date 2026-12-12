@@ -1,3 +1,4 @@
+"""Reviewer agreement in the generator pilot: weighted kappa and the share of ratings within one point."""
 import pandas as pd
 from statsmodels.stats.inter_rater import cohens_kappa
 rp = pd.read_excel("outputs/2026-11-06-study-workbooks/Generator_Review_Pilot_WORKING.xlsx",
