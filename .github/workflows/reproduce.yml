@@ -32,6 +32,11 @@ jobs:
       - name: Unit tests
         run: python -m unittest discover -s tests -v
 
+      - name: Code check (ruff, real errors only)
+        run: |
+          pip install ruff==0.17.7
+          ruff check .
+
       - name: "Exp 1, 2 and 4: tables and figures"
         run: python scripts/analyze_experiments.py
 

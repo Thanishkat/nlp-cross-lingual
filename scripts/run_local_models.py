@@ -7,7 +7,6 @@ import os
 from datetime import datetime, timezone
 
 from huggingface_hub import HfApi
-from transformers import AutoTokenizer
 
 from crosslingual.io import read_stimuli, write_records
 from crosslingual.local_inference import load_local_model, run_one
