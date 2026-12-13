@@ -6,6 +6,8 @@ Code, raw model outputs and analysis for a study of where large language models 
 
 **Thanishka Thatikonda and Ayush Agarwal** · BITS Pilani, Pilani Campus · December 2026
 
+**Contents:** [Overview](#overview) · [Research questions](#research-questions) · [Method](#method) · [Main results](#main-results) · [Repository structure](#repository-structure) · [Setup](#setup) · [Reproducing the results](#reproducing-the-results) · [Data and privacy](#data-and-privacy) · [Limitations](#limitations) · [Related work](#related-work) · [Citation](#citation)
+
 ## Overview
 
 Large language models (LLMs) are less accurate in Indian languages than in English, and their tokenizers split Indian scripts into many more pieces than English text. This project asks where the loss comes from, and separates the language from the script it is written in. Most of the evidence comes from Belebele, a reading comprehension benchmark whose questions exist in English and in Indian languages written both in Roman letters and in their native scripts. A small set of English and Hindi code-mixed items, built for this project, tests the same question inside single sentences.
@@ -22,6 +24,28 @@ Experiments 1, 2 and 4 are complete. Experiment 3 is preliminary, since 35 of it
 | RQ4 | Does the same pattern hold inside code-mixed English and Hindi sentences? | Exp 3: 45 items, each in English (A), with about 30% Hindi in Roman letters (B), and with the same Hindi in Devanagari (C) |
 
 Five open models are compared. Four are instruction tuned (Qwen3-8B, Llama-3.1-8B-Instruct, Gemma-3-4B-it and Mistral-7B-Instruct-v0.3), and the fifth, Sarvam-1, is a base model trained for Indian languages.
+
+## Method
+
+**Token tax (Exp 1).** Each tokenizer encodes the same Belebele passages in every language and script version. The token tax of a version is the number of tokens it needs divided by the number needed for the English passages. The vocabulary of each tokenizer is also scanned to count the entries written in each script.
+
+**Accuracy (Exp 2 and 3).** Each question is given to the model with its passage, the four options and the instruction "Answer with only the letter A, B, C, or D." The four instruction tuned models receive it through their own chat template, and Sarvam-1, a base model, as plain text ending in "Answer:". The model is run once on the prompt, and its answer is the option whose letter receives the highest score for the next token, so no text is generated and no answer has to be parsed. Exp 2 uses the same 300 Belebele questions in all 11 versions, so every comparison is paired by question.
+
+**Code-mixed items (Exp 3).** Each item is a benchmark question (from Belebele, XNLI or MMMLU) written three ways. English stays the main language, and about 30% of the words are replaced by Hindi. Version B writes those Hindi words in Roman letters and version C writes the same words in Devanagari, so B and C differ only in script. An invented example, not taken from the item set:
+
+| Version | Sentence |
+|---|---|
+| A, English | Many students in the village walk to school every morning. |
+| B, Romanized Hindi | Many students in the gaon walk to school har subah. |
+| C, Devanagari | Many students in the गाँव walk to school हर सुबह. |
+
+The amount of mixing is checked with the code-mixing index (CMI), and two bilingual reviewers rate each B and C version for meaning, answer, naturalness and script before an item is included.
+
+**Alignment with English (Exp 4).** Each passage is passed through the model, and its hidden states are averaged over tokens at every layer. After centring each language's vectors, a passage counts as aligned at a layer if its closest English passage, by cosine similarity, is its own translation. The score is the share of 200 passages for which this holds.
+
+**Statistics.** Accuracy differences are paired by question or item. They are reported with 95% bootstrap intervals (5,000 resamples, seed 42) and exact McNemar tests, with Holm correction across each family of tests. Associations across models and versions use Spearman's rank correlation.
+
+**Compute.** Exp 1 runs on a laptop CPU. Exp 2, 3 and 4 ran in a Kaggle notebook on two T4 GPUs, one model at a time, in full 32 bit precision.
 
 ## Main results
 
@@ -121,6 +145,16 @@ These are discussed in more detail in the project report.
 - The split into a language step and a script step depends on the order of the steps.
 - The alignment results use each model's best layer, chosen after seeing the results.
 - Exp 3 rests on 45 items drafted by an LLM under fixed rules, and 35 of them still await review by two raters.
+
+## Related work
+
+- Bandarkar et al. (2024), [The Belebele Benchmark: a Parallel Reading Comprehension Dataset in 122 Language Variants](https://arxiv.org/abs/2308.16884). The benchmark used in Exp 1, 2 and 4.
+- Husain et al. (2024), [RomanSetu: Efficiently Unlocking Multilingual Capabilities of Large Language Models via Romanization](https://arxiv.org/abs/2401.14280). Uses Romanized text as a bridge for Indian languages.
+- Petrov et al. (2023), [Language Model Tokenizers Introduce Unfairness Between Languages](https://arxiv.org/abs/2305.15425), and Ahia et al. (2023), [Do All Languages Cost the Same? Tokenization in the Era of Commercial Language Models](https://arxiv.org/abs/2305.13707). Measure the token tax across languages.
+- Zhang et al. (2023), [Multilingual Large Language Models Are Not (Yet) Code-Switchers](https://arxiv.org/abs/2305.14235), and Khanuja et al. (2020), [GLUECoS: An Evaluation Benchmark for Code-Switched NLP](https://arxiv.org/abs/2004.12376). Evaluate models on code-switched text.
+- Wendler et al. (2024), [Do Llamas Work in English? On the Latent Language of Multilingual Transformers](https://arxiv.org/abs/2402.10588). Studies how hidden states relate to English, as Exp 4 does.
+
+The full reference list, with a comparison against each study, is in the project report.
 
 ## Citation
 
