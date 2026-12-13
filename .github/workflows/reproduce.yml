@@ -1,0 +1,42 @@
+# Runs the unit tests and rebuilds every reported table from the raw model outputs in results/.
+# The last step fails if any rebuilt table differs from the committed one.
+name: Tests and reproduction
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # Only the analysis libraries are needed: no model, GPU or private file is used here.
+      # Versions match the ones used to produce the committed results.
+      - name: Install analysis dependencies
+        run: pip install numpy==2.4.6 pandas==3.1.2 scipy==1.17.1 statsmodels==0.15.0 matplotlib==3.11.2
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: "Exp 1, 2 and 4: tables and figures"
+        run: python scripts/analyze_experiments.py
+
+      - name: "Exp 4: alignment against accuracy"
+        run: python scripts/exp4_vs_exp2.py
+
+      - name: "Exp 2: reverse split (post hoc)"
+        run: python scripts/posthoc_language_vs_romanizing.py
+
+      - name: "Exp 3: accuracy on the 45 items before review"
+        run: python scripts/exp3_45pre_accuracy.py results/kaggle_exp3_45pre_2026-12-12
+
+      - name: Check that the rebuilt tables match the committed ones
+        run: git diff --stat --exit-code -- 'results/*.csv'

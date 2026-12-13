@@ -1,5 +1,7 @@
 # English–Hindi Code-Switching and Tokenizer Fragmentation in Large Language Models
 
+[![Tests and reproduction](https://github.com/Thanishkat/nlp-cross-lingual/actions/workflows/reproduce.yml/badge.svg)](https://github.com/Thanishkat/nlp-cross-lingual/actions/workflows/reproduce.yml)
+
 Code, raw model outputs and analysis for a study of where large language models lose accuracy in Indian languages: in the language itself, or in the script it is written in.
 
 **Thanishka Thatikonda and Ayush Agarwal** · BITS Pilani, Pilani Campus · December 2026
@@ -86,6 +88,8 @@ python scripts/exp4_vs_exp2.py
 python scripts/posthoc_language_vs_romanizing.py
 python scripts/exp3_45pre_accuracy.py results/kaggle_exp3_45pre_2026-12-12
 ```
+
+The same steps run on GitHub Actions after every push ([`reproduce.yml`](.github/workflows/reproduce.yml)): the unit tests, the four analysis scripts, and a check that every rebuilt table matches the committed one.
 
 The output below was recorded on 12 December 2026: the unit tests pass, and the Exp 3 accuracy table is rebuilt from the raw Kaggle predictions.
 
