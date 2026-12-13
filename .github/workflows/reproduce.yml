@@ -1,5 +1,4 @@
 # Runs the unit tests and rebuilds every reported table from the raw model outputs in results/.
-# The last step fails if any rebuilt table differs from the committed one.
 name: Tests and reproduction
 
 on:
@@ -10,7 +9,16 @@ on:
 
 jobs:
   reproduce:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v5
 
@@ -18,8 +26,6 @@ jobs:
         with:
           python-version: "3.11"
 
-      # Only the analysis libraries are needed: no model, GPU or private file is used here.
-      # Versions match the ones used to produce the committed results.
       - name: Install analysis dependencies
         run: pip install numpy==2.4.6 pandas==3.1.2 scipy==1.17.1 statsmodels==0.15.0 matplotlib==3.11.2
 
@@ -40,3 +46,26 @@ jobs:
 
       - name: Check that the rebuilt tables match the committed ones
         run: git diff --stat --exit-code -- 'results/*.csv'
+
+      - name: Results summary
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          {
+            echo "## Exp 3: correct answers out of 45 (A English, B Romanized Hindi, C Devanagari)"
+            echo '```'
+            python scripts/exp3_45pre_accuracy.py results/kaggle_exp3_45pre_2026-12-12
+            echo '```'
+            echo "## Exp 2: language step and script step"
+            echo '```'
+            python -c "import pandas as pd; print(pd.read_csv('results/table3_language_vs_script.csv').to_string(index=False))"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload rebuilt tables and figures
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v5
+        with:
+          name: rebuilt-results
+          path: |
+            results/*.csv
+            results/*.png
