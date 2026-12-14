@@ -6,6 +6,7 @@ import argparse
 import os
 from datetime import datetime, timezone
 
+import torch
 from huggingface_hub import HfApi
 
 from crosslingual.io import read_stimuli, write_records
@@ -45,8 +46,8 @@ def main() -> None:
                 run_id=run_id,
             ))
         del model, tokenizer
-        if __import__("torch").cuda.is_available():
-            __import__("torch").cuda.empty_cache()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
     write_records(args.output, records)
     print(f"Wrote {len(records)} model responses to {args.output}")
 

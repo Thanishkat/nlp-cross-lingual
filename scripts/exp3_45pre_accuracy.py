@@ -36,7 +36,7 @@ for m, g in raw.groupby("model"):
                          "C-A (total)": ("A", "C")}.items():
         pair = w[[a, b]].dropna().astype(int)
         d = (pair[b] - pair[a]).to_numpy(dtype=float)
-        boot = [d[rng.integers(0, len(d), len(d))].mean() for _ in range(5000)]
+        boot = d[rng.integers(0, len(d), size=(5000, len(d)))].mean(axis=1)   # 5,000 bootstrap means
         tab = pd.crosstab(pair[a], pair[b]).reindex(index=[0, 1], columns=[0, 1], fill_value=0)
         rows.append(dict(model=m, step=step, n_items=len(d), delta=d.mean(),
                          ci_low=np.percentile(boot, 2.5), ci_high=np.percentile(boot, 97.5),

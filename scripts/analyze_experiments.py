@@ -43,7 +43,7 @@ heatmap(t1, "Token tax: tokens for the same content (English = 1)", "fig1_token_
 
 if glob.glob(R + "exp2_raw_*.csv"):   # skipped until the Kaggle Exp 2 files are in results/
     # Experiment 2: accuracy
-    raw2 = pd.concat(pd.read_csv(f) for f in glob.glob(R + "exp2_raw_*.csv"))
+    raw2 = pd.concat(pd.read_csv(f) for f in sorted(glob.glob(R + "exp2_raw_*.csv")))
     acc = raw2.pivot_table(index="model", columns="lang", values="correct", aggfunc="mean")
     acc = acc[list(raw2.lang.unique())]
     acc.round(3).to_csv(R + "table2_accuracy.csv")
@@ -56,7 +56,7 @@ if glob.glob(R + "exp2_raw_*.csv"):   # skipped until the Kaggle Exp 2 files are
         y = raw2[(raw2.model == m) & (raw2.lang == b)].set_index(["link", "qnum"]).correct
         x, y = x.align(y, join="inner")
         d = (y - x).to_numpy(dtype=float)
-        boot = [d[rng.integers(0, len(d), len(d))].mean() for _ in range(5000)]
+        boot = d[rng.integers(0, len(d), size=(5000, len(d)))].mean(axis=1)   # 5,000 bootstrap means
         table = pd.crosstab(x, y).reindex(index=[0, 1], columns=[0, 1], fill_value=0)
         return len(d), d.mean(), *np.percentile(boot, [2.5, 97.5]), mcnemar(table.values, exact=True).pvalue
 
@@ -116,7 +116,7 @@ if glob.glob(R + "exp2_raw_*.csv"):   # skipped until the Kaggle Exp 2 files are
 
 # Experiment 3: code-mixed pilot (A/B/C)
 if glob.glob(R + "exp3_raw_*.csv"):
-    raw3 = pd.concat(pd.read_csv(f) for f in glob.glob(R + "exp3_raw_*.csv"))
+    raw3 = pd.concat(pd.read_csv(f) for f in sorted(glob.glob(R + "exp3_raw_*.csv")))
     t5 = raw3.pivot_table(index="model", columns="condition", values="correct", aggfunc="sum")
     t5.to_csv(R + "table5_pilot_ABC.csv")
     print(f"Pilot: correct out of {raw3.item_id.nunique()} items\n", t5)
@@ -128,7 +128,7 @@ if glob.glob(R + "exp3_raw_*.csv"):
                              "C-A (total)": ("A", "C")}.items():
             pair = w[[a, b]].dropna().astype(int)
             d = (pair[b] - pair[a]).to_numpy(dtype=float)
-            boot = [d[rng.integers(0, len(d), len(d))].mean() for _ in range(5000)]
+            boot = d[rng.integers(0, len(d), size=(5000, len(d)))].mean(axis=1)   # 5,000 bootstrap means
             tab = pd.crosstab(pair[a], pair[b]).reindex(index=[0, 1], columns=[0, 1], fill_value=0)
             rows3.append(dict(model=m, step=step, n_items=len(d), delta=d.mean(),
                               ci_low=np.percentile(boot, 2.5), ci_high=np.percentile(boot, 97.5),
@@ -140,7 +140,7 @@ if glob.glob(R + "exp3_raw_*.csv"):
 
 # Experiment 4: alignment with English, layer by layer
 if glob.glob(R + "exp4_raw_*.csv"):
-    raw4 = pd.concat(pd.read_csv(f) for f in glob.glob(R + "exp4_raw_*.csv"))
+    raw4 = pd.concat(pd.read_csv(f) for f in sorted(glob.glob(R + "exp4_raw_*.csv")))
     m4 = sorted(raw4.model.unique())
     fig, axes = plt.subplots(1, len(m4), figsize=(3.8 * len(m4), 3.4), sharey=True)
     axes = np.atleast_1d(axes)

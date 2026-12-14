@@ -31,7 +31,9 @@ def normalize_answer(output: str, expected: str) -> str | None:
     if gold in {"a", "b", "c", "d"}:
         match = re.match(r"^(?:answer\s*[:=-]?\s*)?\(?([A-D])\)?[.)\s]*$", text.splitlines()[0], re.I)
         if not match:
-            match = re.match(r"^(?:the\s+)?(?:answer|option)\s*(?:is|:|=)\s*\(?([A-D])\)?\b", text, re.I)
+            match = re.match(
+                r"^(?:the\s+)?(?:answer|option)\s*(?:is|:|=)\s*\(?([A-D])\)?(?![A-Za-z0-9])", text, re.I
+            )
         return match.group(1).lower() if match else None
     return text.splitlines()[0].strip().lower()
 

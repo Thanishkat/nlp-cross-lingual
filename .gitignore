@@ -24,6 +24,8 @@ data/workbooks/*.xlsx
 outputs/
 results/**/*_tok_*.csv
 results/**/__huggingface_repos__.json
+results/Exp3_Results.xlsx
+results/table10_cases.csv
 *.log
 *.jsonl
 

@@ -100,7 +100,7 @@ python -m pip install -e .
 python -m unittest discover -s tests
 ```
 
-On Linux or macOS, activate the environment with `source .venv/bin/activate`. The nine unit tests cover word counting in Romanized and Devanagari Hindi, span matching and fertility, token counts with the chat template, and answer scoring. Some model repositories ask users to accept their terms on the Hugging Face website; the scripts then read a token from the `HF_TOKEN` environment variable (see `.env.example`).
+On Linux or macOS, activate the environment with `source .venv/bin/activate`. The 15 unit tests cover word counting in Romanized and Devanagari Hindi, span matching and fertility, token counts with the chat template and answer scoring, and check that the reported accuracy, code-mixed and alignment tables agree with the raw model outputs. Some model repositories ask users to accept their terms on the Hugging Face website; the scripts then read a token from the `HF_TOKEN` environment variable (see `.env.example`).
 
 ## Reproducing the results
 

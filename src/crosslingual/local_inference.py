@@ -52,13 +52,15 @@ def run_one(
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": prompt_text},
     ]
-    input_ids = tokenizer.apply_chat_template(
-        messages, tokenize=True, add_generation_prompt=True, return_tensors="pt"
-    )
-    input_ids = input_ids.to(model.device)
+    # return_dict=True gives the same BatchEncoding in transformers 4 and 5
+    encoded = tokenizer.apply_chat_template(
+        messages, tokenize=True, add_generation_prompt=True, return_tensors="pt", return_dict=True
+    ).to(model.device)
+    input_ids = encoded["input_ids"]
     with torch.inference_mode():
         generated = model.generate(
             input_ids,
+            attention_mask=encoded.get("attention_mask"),
             do_sample=False,
             max_new_tokens=max_new_tokens,
             pad_token_id=(

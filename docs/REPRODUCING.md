@@ -137,7 +137,7 @@ Run the steps in this order. "Kaggle" means the GPU notebook described below.
 | Exp 4 vs Exp 2 | `python scripts/exp4_vs_exp2.py` | CPU | `table6b_...`, `table6c_...`, `table6d_...` |
 | Exp 3 accuracy, 45 items before review | `python scripts/exp3_45pre_accuracy.py results/kaggle_exp3_45pre_2026-12-12` | CPU | `table5_45pre_ABC.csv`, `table7_45pre_codemixed_paired.csv` |
 | Exp 3 token cost, 45 items before review | `python scripts/exp3_45pre_tokens.py` | CPU | `table7b_45pre_tokens.csv` |
-| Exp 3 results workbook (reviewed set) | `python scripts/exp3_results.py` | CPU (internet optional) | `Exp3_Results.xlsx`, `table7_...`, `table8_...`, `table9_...`, `table10_...` |
+| Exp 3 results workbook (reviewed set) | `python scripts/exp3_results.py` | CPU (internet optional) | `Exp3_Results.xlsx`, `table8_...`, `table8b_...`, `table9_...`, `table10_...` |
 | Generator pilot | `python scripts/generator_pilot_summary.py` | CPU | `table5_generator_pilot.csv` |
 
 ### Experiment 1: token tax
@@ -201,14 +201,14 @@ python scripts/agreement.py
 - `exp4_vs_exp2.py` needs `table2_accuracy.csv`, `table6_alignment.csv` and `exp4_raw_*.csv`. It correlates alignment with the accuracy drop (Spearman, pooled over models) and summarises alignment by relative layer depth.
 - `exp3_45pre_accuracy.py <folder>` reads `exp3_raw_*.csv` from a separate download folder (for example `results/kaggle_exp3_45pre_2026-12-12`, the 45-item run before human review) and writes `table5_45pre_ABC.csv` and `table7_45pre_codemixed_paired.csv` (paired steps per model, bootstrap CI, McNemar, Holm), leaving the pilot tables untouched.
 - `exp3_45pre_tokens.py` reads the per-prompt token counts of the 45 items before review (`results/exp3_45pre_tok_*.csv`, written by `measure_tokenizers.py` with the commits listed below) and writes `table7b_45pre_tokens.csv`: prompt length with the chat template for B and C relative to A (mean of the ratios for each item, bootstrap 95% CI, 10,000 resamples, seed 42), Hindi tokens per Hindi word, and the number of items whose Devanagari version needs more tokens than the Romanized one.
-- `exp3_results.py` reads `data/private/stimuli_45/stimuli.csv`, `exp3_raw_*.csv` and `exp3_45_tok_*.csv`. It writes `Exp3_Results.xlsx` (sheets Runs, Summary, Paired Deltas, Item CMI QC, Paired Stats, Regression, Case Studies), `table8_summary.csv`, `table9_regression.csv` (logistic GEE clustered by item: correct ~ condition + token inflation + model), `table10_cases.csv` and `table7_codemixed_paired.csv`. It downloads tokenizers only to show token pieces in the case studies, and skips that part if the download fails. Other inputs:
+- `exp3_results.py` reads `data/private/stimuli_45/stimuli.csv`, `exp3_raw_*.csv` and `exp3_45_tok_*.csv`. It writes `Exp3_Results.xlsx` (sheets Runs, Summary, Paired Deltas, Item CMI QC, Paired Stats, Regression, Case Studies), `table8_summary.csv`, `table9_regression.csv` (logistic GEE clustered by item: correct ~ condition + token inflation + model), `table10_cases.csv` and `table8b_paired_stats.csv` (the same paired statistics as `table7`, for this set). `Exp3_Results.xlsx` and `table10_cases.csv` contain item text and are kept out of Git. It downloads tokenizers only to show token pieces in the case studies, and skips that part if the download fails. Other inputs:
 
   ```
   python scripts/exp3_results.py data/private/stimuli.csv "results/exp3_tok_*.csv"   # 10-item pilot
-  python scripts/exp3_results.py data/private/stimuli_45_prereview/stimuli.csv      # preliminary, before review
+  python scripts/exp3_results.py data/private/stimuli_45_prereview/stimuli.csv "results/exp3_45pre_tok_*.csv" results/kaggle_exp3_45pre_2026-12-12   # preliminary, before review
   ```
 
-- Run `exp3_results.py` after `analyze_experiments.py`. Both write `table7_codemixed_paired.csv`, and the later run overwrites the earlier one.
+- The optional third argument of `exp3_results.py` is the folder holding `exp3_raw_*.csv` (default `results/`). It never overwrites the reported pilot table `table7_codemixed_paired.csv`.
 - `generator_pilot_summary.py` and `agreement.py` read `Generator_Review_Pilot_WORKING.xlsx` in `outputs/`. The first writes mean scores per generator, weighted kappa, review gate passes and the generator decision. The second prints weighted kappa and within one point agreement for the same workbook.
 
 ### Local pipeline (alternative to Kaggle)
@@ -230,7 +230,7 @@ Repeat `--model` to add models. `run_local_models.py` uses each model's chat tem
 python -m unittest discover -s tests -v
 ```
 
-The 9 tests need no downloads or API keys. They cover word counting in Romanized and Devanagari Hindi, the fertility of Hindi spans, the chat template token count under transformers 5, and answer scoring. pytest is not a project dependency. If you install it, `python -m pytest -q` runs the same tests.
+The 15 tests need no downloads or API keys. They cover word counting in Romanized and Devanagari Hindi, the fertility of Hindi spans, the chat template token count under transformers 5 and answer scoring, and they check that the committed tables agree with the raw model outputs (accuracy, paired steps, gained and lost items, best-layer alignment). pytest is not a project dependency. If you install it, `python -m pytest -q` runs the same tests.
 
 ## Reproducibility notes
 

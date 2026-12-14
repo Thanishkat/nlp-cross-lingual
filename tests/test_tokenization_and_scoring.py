@@ -77,6 +77,10 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual(score_output("Answer: (C)", "a"), ("c", False))
         self.assertEqual(score_output("The answer is D", "d"), ("d", True))
 
+    def test_answer_in_brackets_followed_by_reasoning(self):
+        self.assertEqual(score_output("Answer: (B) because the passage says so", "b"), ("b", True))
+        self.assertEqual(score_output("Answer: Because the passage says so", "b"), (None, None))
+
     def test_unparseable_answer_stays_missing(self):
         self.assertEqual(score_output("I think it might be Paris", "a"), (None, None))
 

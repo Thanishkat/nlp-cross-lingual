@@ -1,14 +1,19 @@
 """Experiment 3 results, laid out like Tokenizer_Accuracy_Feasibility_Template.xlsx, plus the statistics.
 
-Reads   results/exp3_raw_*.csv              accuracy, one file per model (Kaggle)
+Usage: python scripts/exp3_results.py [stimuli.csv] [tokenizer file pattern] [folder with exp3_raw_*.csv]
+
+Reads   data/private/stimuli_45/stimuli.csv the prompts (reviewed set; default)
         results/exp3_45_tok_*.csv           tokenizer metrics, one file per model (laptop)
-        data/private/stimuli_45/stimuli.csv the prompts
+        results/exp3_raw_*.csv              accuracy, one file per model (Kaggle)
 Writes  results/Exp3_Results.xlsx           sheets: Runs, Summary, Paired Deltas, Item CMI QC,
                                             Paired Stats, Regression, Case Studies
-        results/table8_summary.csv, table9_regression.csv, table10_cases.csv
+        results/table8_summary.csv, table8b_paired_stats.csv, table9_regression.csv, table10_cases.csv
+Exp3_Results.xlsx and table10_cases.csv contain item text and are kept out of Git.
+The reported pilot table (table7_codemixed_paired.csv, from analyze_experiments.py) is never overwritten.
 
-For the 10-item pilot instead:
+For the 10-item pilot, or the 45 items before review:
   python scripts/exp3_results.py data/private/stimuli.csv "results/exp3_tok_*.csv"
+  python scripts/exp3_results.py data/private/stimuli_45_prereview/stimuli.csv "results/exp3_45pre_tok_*.csv" results/kaggle_exp3_45pre_2026-12-12
 """
 import glob
 import re
@@ -25,6 +30,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 R = "results/"
 STIM = sys.argv[1] if len(sys.argv) > 1 else "data/private/stimuli_45/stimuli.csv"
 TOK_FILES = sys.argv[2] if len(sys.argv) > 2 else R + "exp3_45_tok_*.csv"
+RAW_DIR = sys.argv[3] if len(sys.argv) > 3 else R
 # tokenizer file suffix -> the model name the Kaggle notebook uses, and back to the Hugging Face repo
 NAME = {"Qwen3-8B": "Qwen3-8B", "Llama-3.1-8B-Instruct": "Llama-3.1-8B", "sarvam-1": "Sarvam-1",
         "gemma-3-4b-it": "Gemma-3-4B", "Mistral-7B-Instruct-v0.3": "Mistral-7B-v0.3"}
@@ -70,10 +76,10 @@ def load(pattern, model_from_file=False):
 
 
 st = pd.read_csv(STIM, encoding="utf-8-sig", dtype=str, keep_default_na=False)
-raw = load(R + "exp3_raw_*.csv")
+raw = load(RAW_DIR.rstrip("/\\") + "/exp3_raw_*.csv")
 tok = load(TOK_FILES, model_from_file=True)
 if raw.empty and tok.empty:
-    sys.exit("No exp3_raw_*.csv or tokenizer files in results/ yet.")
+    sys.exit(f"No exp3_raw_*.csv in {RAW_DIR} and no files matching {TOK_FILES}.")
 models = sorted(set(raw.get("model", [])) | set(tok.get("model", [])))
 print(f"{st.item_id.nunique()} items, {len(st)} prompts, models: {', '.join(models)}")
 
@@ -142,7 +148,7 @@ for m, g in deltas.groupby("model"):
         if pair.empty:
             continue
         d = (pair[b] - pair[a]).to_numpy(dtype=float)
-        boot = [d[rng.integers(0, len(d), len(d))].mean() for _ in range(5000)]
+        boot = d[rng.integers(0, len(d), size=(5000, len(d)))].mean(axis=1)   # 5,000 bootstrap means
         tab = pd.crosstab(pair[a], pair[b]).reindex(index=[0, 1], columns=[0, 1], fill_value=0)
         rows.append(dict(model=m, step=step, n_items=len(d), acc_before=pair[a].mean(), acc_after=pair[b].mean(),
                          delta=d.mean(), ci_low=np.percentile(boot, 2.5), ci_high=np.percentile(boot, 97.5),
@@ -150,7 +156,7 @@ for m, g in deltas.groupby("model"):
 stats = pd.DataFrame(rows)
 if not stats.empty:
     stats["p_holm"] = multipletests(stats.p_mcnemar, method="holm")[1]
-    stats.round(4).to_csv(R + "table7_codemixed_paired.csv", index=False)
+    stats.round(4).to_csv(R + "table8b_paired_stats.csv", index=False)
     print("\nPaired accuracy changes (95% CI, McNemar p after Holm):")
     print(stats[["model", "step", "n_items", "delta", "ci_low", "ci_high", "p_holm"]].round(3).to_string(index=False))
 

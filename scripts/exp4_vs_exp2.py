@@ -26,7 +26,7 @@ sp = pd.DataFrame(rows)
 sp.round(4).to_csv(R + "table6c_alignment_vs_accuracy_spearman.csv", index=False)
 
 # Where does alignment peak? Mean top-1 by relative depth (0 = first layer, 1 = last layer)
-r4 = pd.concat((pd.read_csv(f) for f in glob.glob(R + "exp4_raw_*.csv")), ignore_index=True)
+r4 = pd.concat((pd.read_csv(f) for f in sorted(glob.glob(R + "exp4_raw_*.csv"))), ignore_index=True)
 r4["depth"] = r4.layer / r4.model.map(r4.groupby("model").layer.max())
 band = pd.cut(r4.depth, [-0.01, 0.0001, 0.3, 0.7, 0.9999, 1.0],
               labels=["first layer", "early", "middle (30-70%)", "late", "last layer"])
